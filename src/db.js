@@ -28,6 +28,13 @@ export async function initDb() {
       friend_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       PRIMARY KEY (user_id, friend_id)
     );
+    CREATE TABLE IF NOT EXISTS friend_requests (
+      id SERIAL PRIMARY KEY,
+      sender_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      receiver_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      cree_le TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      UNIQUE (sender_id, receiver_id)
+    );
     CREATE TABLE IF NOT EXISTS comments (
       id SERIAL PRIMARY KEY,
       article_id INT NOT NULL REFERENCES articles(id) ON DELETE CASCADE,
